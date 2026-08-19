@@ -1,0 +1,152 @@
+### Variáveis globais
+@baseUrl = http://localhost:8080
+@adminToken = COLE_SEU_TOKEN_AQUI
+
+###
+### ===== AUTENTICAÇÃO =====
+###
+
+### [1] Login como Admin → copie o token retornado e cole em @adminToken acima
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin"
+}
+
+###
+### ===== CATEGORIAS (público) =====
+###
+
+### [2] Listar categorias ativas (público)
+GET {{baseUrl}}/api/categories
+
+### [3] Buscar categoria por ID (público)
+GET {{baseUrl}}/api/categories/1
+
+###
+### ===== CATEGORIAS (ADMIN) =====
+###
+
+### [4] Criar nova categoria
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "Plus Size",
+  "description": "Moda plus size para todos os corpos"
+}
+
+### [5] Editar categoria
+PUT {{baseUrl}}/api/categories/5
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "Plus Size Premium",
+  "description": "Moda plus size premium"
+}
+
+### [6] Desativar categoria (soft delete)
+DELETE {{baseUrl}}/api/categories/5
+Authorization: Bearer {{adminToken}}
+
+###
+### ===== PRODUTOS (público) =====
+###
+
+### [7] Listar produtos (público, paginado)
+GET {{baseUrl}}/api/products?page=0&size=12
+
+### [8] Listar produtos com busca por nome
+GET {{baseUrl}}/api/products?search=camisa
+
+### [9] Listar produtos filtrando por categoria
+GET {{baseUrl}}/api/products?categoryId=2
+
+### [10] Listar com busca e filtro combinados
+GET {{baseUrl}}/api/products?search=polo&categoryId=2
+
+### [11] Detalhe de um produto (público)
+GET {{baseUrl}}/api/products/1
+
+###
+### ===== PRODUTOS (ADMIN) =====
+###
+
+### [12] Criar produto com variações
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "Blazer Feminino",
+  "model": "Classic Fit",
+  "description": "Blazer feminino estruturado para ocasiões formais.",
+  "categoryId": 1,
+  "variants": [
+    { "size": "P", "color": "Preto", "stockQuantity": 8 },
+    { "size": "M", "color": "Preto", "stockQuantity": 10 },
+    { "size": "G", "color": "Preto", "stockQuantity": 5 }
+  ]
+}
+
+### [13] Editar produto
+PUT {{baseUrl}}/api/products/7
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "Blazer Feminino",
+  "model": "Slim Fit",
+  "description": "Blazer feminino slim para look contemporâneo.",
+  "categoryId": 1
+}
+
+### [14] Desativar produto (soft delete)
+DELETE {{baseUrl}}/api/products/7
+Authorization: Bearer {{adminToken}}
+
+###
+### ===== VARIAÇÕES DE PRODUTO (ADMIN) =====
+###
+
+### [15] Adicionar variação a um produto
+POST {{baseUrl}}/api/products/1/variants
+Content-Type: application/json
+Authorization: Bearer {{adminToken}}
+
+{
+  "size": "GG",
+  "color": "Cinza",
+  "stockQuantity": 3
+}
+
+### [16] Remover variação
+DELETE {{baseUrl}}/api/products/1/variants/20
+Authorization: Bearer {{adminToken}}
+
+###
+### ===== MÍDIAS DE PRODUTO (ADMIN) =====
+###
+
+### [17] Upload de imagem para produto (marcar como principal)
+# Use o REST Client ou Postman para enviar multipart/form-data
+# No REST Client do VS Code, use a sintaxe abaixo:
+POST {{baseUrl}}/api/products/1/media?isPrimary=true
+Authorization: Bearer {{adminToken}}
+Content-Type: multipart/form-data; boundary=boundary
+
+--boundary
+Content-Disposition: form-data; name="file"; filename="produto.jpg"
+Content-Type: image/jpeg
+
+< ./produto.jpg
+--boundary--
+
+### [18] Remover mídia de produto
+DELETE {{baseUrl}}/api/products/1/media/1
+Authorization: Bearer {{adminToken}}
+
