@@ -20,3 +20,6 @@ Thumbs.db
 # Env
 .env
 .env.local
+
+# Brand manuals & heavy binary PDFs
+NOTRYA_MANUAL_DE_MARCA*.pdf
